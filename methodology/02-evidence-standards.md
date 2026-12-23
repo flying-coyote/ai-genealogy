@@ -100,9 +100,11 @@ POSSIBLE-seeding lets you extend a lineage speculatively for research purposes w
 
 ## Negative Searches
 
-Documenting what you searched and found nothing is GPS Element 1 evidence. It proves exhaustive search. Record it.
+Documenting what you searched and found nothing is GPS Element 1 evidence. Record it. A failed search is a record of coverage and never support for a link, so the entry states the collection, the query, and whether an index, full text or page images were searched.
 
-"Searched Ancestry indexed vital records for Virginia death certificates 1912-1940 for John Henry Doe; no match found" is evidence. It tells future researchers — and future AI sessions — that this avenue was already tried and is not worth retrying until new record collections are digitized.
+"Searched Ancestry indexed vital records for Virginia death certificates 1912-1940 for John Henry Doe; no match found" is a useful record. It tells future researchers, and future AI sessions, that this query has been run on this collection, so it need not be repeated as it stands. It does not close the collection. An index or full-text negative older than about six months may be rerun because those collections keep growing, and the same collection can always be searched with a different handle, such as a neighbor, spouse, tract or watercourse name, or a variant spelling.
+
+Negative *evidence* is a different thing. It is the absence of a person from a record that had to name them if the hypothesis were true, such as a notice to heirs or a land division, and it is recorded with the reason that record should have named them.
 
 Store negative searches in `validation.evidence.negative_searches[]` as structured entries:
 
@@ -157,7 +159,7 @@ The `proves` field is not optional. "Birth record" is not sufficient. "Birth cer
 |---|---|---|
 | `direct` | The source directly addresses the question without inference | A birth certificate proving the date and place of birth |
 | `indirect` | The source requires inference to address the question | A 1850 census showing a 8-year-old child, from which you infer birth circa 1842 |
-| `negative` | The absence of a record or entry is itself informative | No death record found in a well-indexed collection → person likely died outside that jurisdiction or time window |
+| `negative` | A person is absent from a record that had to name them if the hypothesis were true | A division of a man's land among all his children does not name the proposed daughter, so the entry records why the division should have named her |
 
 Most genealogical evidence is indirect. A census does not record birth dates — it records ages, which you convert to birth years. A will that names "my son John" is direct evidence of the father-son relationship but indirect evidence of John's birth year. Track this accurately.
 
@@ -173,12 +175,19 @@ Most genealogical evidence is indirect. A census does not record birth dates —
 | `UNVERIFIED` | Not yet researched |
 | `DISPROVEN` | Evidence positively contradicts the claim, and the contradiction is documented |
 | `ERRONEOUS` | The claim is a known data defect — a conflation, a bad import, a wrong-person merge — retained so it is not re-added |
+| `UNSUPPORTED_SEVERED` | Parent links only. The link was investigated, no support was found and it was cut, though no record shows it wrong |
 
 **Amended 2026-08-08: VERIFIED requires Tier 1-2, not Tier 1 or 2a.** The table previously excluded 2b, which no instrument has ever implemented: every scorer and the conformance checker's CONF-1 count tier 1-2 inclusive, and `source.schema.json` types `tier` as an integer 1-5, so 2a and 2b cannot be written to the data at all. The prose was stricter than every gate for the life of the project, which meant it gated nothing and quietly misdescribed what a VERIFIED label in the data actually asserts.
 
 The Tier 2a/2b distinction remains methodologically real and is worth applying when you read a source, but treat it as advisory rather than as something the validator enforces. A church register image and a census transcription are both "Tier 2" in many systems, but only the original register qualifies as Tier 2a. Two Ancestry-transcribed census records are both Tier 2b — they can support VERIFIED together only if they derive from different originals.
 
 "Independent" means the sources do not derive from the same original record. A transcription and the original document are not independent. Two censuses both copied from the same family's self-report are borderline — they corroborate each other but share the same informant. This judgement is the researcher's; no checker can make it, because the data does not record which original a derivative came from.
+
+Independence also depends on who was speaking. When a record states parentage, the `proves` text says who gave the information and whether they could have known it first-hand. A statement from someone who could not, such as a child's spouse or a grandchild naming the parents on a death certificate, or a marriage register entry made late in life, supports PROBABLE at most and does not count as one of the two sources for VERIFIED, and two records with the same informant count once.
+
+The same applies to derivatives and compiled works. Those that trace to the same original record or the same compiler are one source, two compiled works are independent only when each cites a different record, and where neither cites any they are treated as one.
+
+Indirect evidence can carry a parent link on its own. A link may be graded PROBABLE without any record that names the parent when three or more original records, read as images, point the same way (for example a land division, a run of tax lists and a guardianship) and the journal entry sets out the reasoning and the rival candidates considered. VERIFIED is unchanged by this.
 
 **Project-specific exception, documented rather than silent**: the `kindred` tree scores VERIFIED at three or more Tier 1-3 sources rather than two at Tier 1-2. That fork is deliberate — applying the standard rule would wrongly strip 34 legitimately VERIFIED profiles whose support is genuine published work — and it is recorded here so it reads as a known divergence rather than a bug each time someone rediscovers it. Any other project adopting a fork should add it to this list.
 
@@ -205,6 +214,8 @@ Person confidence and parent certainty are tracked separately because a person c
 ```
 
 Before contributing a parent-child link to any external platform, `status` must be at least `confident` with supporting T1-3 evidence in the `evidence` array. `uncertain` links stay in the local tree only.
+
+A parent link goes to a shared tree only with the owner's yes, and only when it is PROBABLE or better on a record that names the parent, the image of that record was read, and the result of the [same-name check](03-research-workflow.md#same-name-check) is written down. This is stricter than the grade alone, so a link graded PROBABLE on indirect evidence stays local until such a record is found. Before 1750, or across an ocean, the note also says why the nearest same-name candidate is excluded. The journal entry records the platform id and what the parents were before the edit.
 
 ---
 

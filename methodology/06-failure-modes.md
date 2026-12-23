@@ -98,7 +98,7 @@ Always use a visited set in any BFS or DFS traversal of the family graph. Pedigr
 
 **Consequence:** Incorrect sources were attached and propagated. The WikiTree community caught the conflation and flagged the profile. Retracting the contribution required manual cleanup and community communication.
 
-**Fix:** Always verify birth year, death year, and spouse name before accepting a FS or WT profile match. A name match alone is not a person match. For any profile match, the script should require name AND birth year within a configurable tolerance (±5 years is reasonable for pre-civil-registration births). Matches outside that tolerance should be flagged for manual review, not auto-accepted.
+**Fix:** Always verify birth year, death year, and spouse name before accepting a FS or WT profile match. A name match alone is not a person match. For any profile match, the script should require name AND birth year within a configurable tolerance (±5 years is reasonable for pre-civil-registration births). Matches outside that tolerance should be flagged for manual review, not auto-accepted. Before a parent link is added, run the [same-name check](03-research-workflow.md#same-name-check) as a search. A related trap is wording: an in-law or kinship term in an older record is quoted as written until a second record shows what it meant, since reading a son's widow as a daughter grafts a whole ancestry onto the wrong family.
 
 ---
 

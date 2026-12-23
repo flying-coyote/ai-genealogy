@@ -103,6 +103,14 @@ The review step before any external write is not optional caution or bureaucrati
 
 Retractions are possible. They are time-consuming. On WikiTree, a wrong profile merge or conflation requires community intervention and may not be fully reversible if other users have since edited the merged profile.
 
+The bar for a parent link is the one in [Parent Certainty Tracking](02-evidence-standards.md#parent-certainty-tracking): the owner's yes, PROBABLE or better on a record that names the parent, the image read, and the same-name result written, with the prior parents logged.
+
+---
+
+## The Reviewer's Brief
+
+Where a second pass reviews the first pass's findings, write its brief down in the project, so that a later session does not quietly run a weaker one. The reviewer opens the image behind every link it adds or cuts, runs the [same-name check](03-research-workflow.md#same-name-check) for every link it adds, states what would overturn each change, and is told nothing about which outcome the finder preferred beyond the finding itself.
+
 ---
 
 ## ThruLines and Lineage Hints

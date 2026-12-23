@@ -13,8 +13,8 @@ Research workflows degrade over time. A session starts with the best intentions,
 
 For American genealogy 1700-1950, work platforms in this order:
 
-1. **Ancestry** — Largest indexed record collection for US vital records, census, military, newspapers. Most researchers' primary source. Start here.
-2. **FamilySearch** — Strongest for international records and pre-1900 US. Free. Strong for LDS-adjacent communities. Record images often available where Ancestry only has indices.
+1. **Ancestry** — Largest indexed record collection for US vital records, census, military, newspapers. Most researchers' primary source. Start here when a subscription is active (or through a library or FamilySearch Center); otherwise start with FamilySearch and record Ancestry as "not available" with the date.
+2. **FamilySearch** — Strongest for international records and pre-1900 US. Free. Strong for LDS-adjacent communities. Record images often available where Ancestry only has indices, including many browse-only books.
 3. **WikiTree** — Collaborative tree with inline citations. Useful for finding published genealogies attached to profiles and for cross-checking work against other researchers.
 4. **Find A Grave** — Burial records, headstone photos, obituaries. Essential for death dates and confirming maiden names from headstones.
 5. **Geni** — World Family Tree. Useful for European lineages and as a cross-check on deep ancestry. Collaborative model means quality varies.
@@ -29,6 +29,8 @@ For American genealogy 1700-1950, work platforms in this order:
 The sequence above is an order, not a menu. A direct-line ancestor in active research is not "searched" until the primary three platforms have each been either searched-with-a-hit or searched-with-a-documented-negative: **Ancestry** (indexed vitals, census, military, probate), **FamilySearch** (the records the FS index carries that Ancestry doesn't), and **WikiTree** (community cross-check, especially pre-1700). Mapping a person to FamilySearch and stopping there is the most common coverage failure — it looks like progress, since an ID is attached, while two of the three primary indexes were never queried.
 
 So before a direct-line person is marked PROBABLE or VERIFIED, each of Ancestry and FamilySearch should show either an attached source or a `negative_searches[]` entry. A person sourced only on one platform, with no negative searches recorded on the others, has not met GPS Element 1 no matter how many sources that one platform produced. This is what the conformance checker's COV-1 and DOC-1 enforce.
+
+When no Ancestry subscription is active, record the platform as "not available" with the date. That is a gap to take to a library or center visit, and it is not a negative.
 
 ---
 
@@ -45,6 +47,8 @@ The cache file at `research/cache/{GEDCOM_ID}.json` contains:
 
 Starting a research session without reading the cache means you will almost certainly repeat searches that were already run, reach the same conclusions, and possibly attach duplicate sources. This wastes time and degrades data quality.
 
+"Do not repeat" applies to the same query on the same collection. Index and full-text negatives older than about six months may be rerun, and a pass may always search the same collection with a different handle (see [Negative Searches](02-evidence-standards.md#negative-searches)). A pass that relies on an earlier journal statement to exclude a candidate re-reads the record behind it first.
+
 If no cache file exists for a person, check the research journal at `research/journals/{GEDCOM_ID}.md` — it may contain the same information in less structured form. If neither exists, the person has not been researched systematically.
 
 ---
@@ -58,7 +62,7 @@ Before opening a browser or calling any API:
 - [ ] Check `research/RESEARCH_PRIORITY_PLAN.md` — is this person actually a priority right now?
 - [ ] Verify journal frontmatter (confidence, status) matches current `tree.json` state. If they differ, resync before proceeding — the journal may be ahead of (or behind) the tree.
 - [ ] Verify the person is not collateral — check `lineage_part` and `notes`. If `lineage_part` is null and the notes suggest step-relative or in-law, parent gaps are acceptable. Do not consume research time on acceptable gaps.
-- [ ] Search the cross-repo note index for prior art on this surname and place before opening a browser — `mcp__tolaria__search_notes`, or headless `tolaria_verify.py --query "<surname> <place>" <vault roots>`. A sibling project may already have cracked this family (the Echols patriarch fell to a chancery suit in one tree before the others reached him); the index spans all three trees plus the methodology hub, so this is the cross-repo extension of context-first.
+- [ ] Search any sibling projects and the methodology hub for prior work on this surname and place before opening a browser. A related tree may already have solved this family (one patriarch fell to a chancery suit in one tree before the others reached him), so this is the cross-project extension of context-first.
 
 ---
 
@@ -148,7 +152,7 @@ status: PARTIAL
 - [what you read]
 
 ### Searches Run
-- Platform: Ancestry | Collection: VA Deaths | Query: John Henry Doe, b.1842 | Result: no match
+- Platform: Ancestry | Collection: VA Deaths | Searched: index | Query: John Henry Doe, b.1842 | Result: no match
 
 ### Decisions
 - [reasoning documented at moment of decision]
@@ -156,6 +160,8 @@ status: PARTIAL
 ### Open Threads
 - [what still needs to be done]
 ```
+
+Mark each record in an entry as image read, abstract or transcript read, or index row only, and keep doubtful readings marked as doubtful in the transcription. Relationship words in records before about 1800 (son-in-law, brother, cousin, junior and senior) are quoted as written and not converted to a modern relationship without a second record.
 
 If frontmatter confidence differs from tree.json, the tree.json value is authoritative. Resync the journal at session start.
 
@@ -209,6 +215,9 @@ Before declaring a brick wall:
 1. Run the Audit-First Rule. If a T1-3 source is already attached and names a parent, it is a wiring bug.
 2. Verify negative searches are documented on all platforms in the sequence. A brick wall without documented negatives on each platform is an incomplete search, not a brick wall.
 3. Check county-level record availability — some counties have complete online coverage, others have almost none. A negative search on a county with 20% record digitization is weak evidence of absence.
+4. List the person's known siblings and read their later records (obituary, death record, pension, will), and the records of the people who witnessed, bonded or bought alongside the person, for a statement of the parents. Siblings stay collateral, so their own parent gaps are not queued.
+
+Where a line end sits above a weak link, fix the weakest link below it before searching above it, because new ancestors found above an unproven link may belong to the wrong family.
 
 When a person is confirmed as a brick wall:
 
@@ -223,6 +232,12 @@ Document the `upgrade_path` as specifically as possible: what record collection,
 
 ---
 
+## Same-Name Check
+
+Before a parent link is added or raised on a record that names the parent, search once for other people of the child's name, and of the named parent's, in that county and its neighbors within about fifteen years either side, and write the result in the journal entry. If a rival exists and nothing excludes them, the link is POSSIBLE. When an entry says what would overturn a link and a free search can test it, run the search and report what it returned. Writing the test down without running it is for the ones that cannot be run today.
+
+---
+
 ## Brick-Wall Research Channel Ladder
 
 "Every reasonable platform has been searched" needs an order and a definition of done, or three researchers each stop at a different point and call it the same thing. Work a parent-gap wall through these channels and record a negative for each one that comes up empty:
@@ -230,11 +245,12 @@ Document the `upgrade_path` as specifically as possible: what record collection,
 1. **FS Family Tree** — the collaborative profile and its sibling/parent consensus (a lead, never proof).
 2. **FS indexed records** — census, vitals, military for the person and the candidate parent.
 3. **FS Full-Text** — wills, deeds, chancery suits, OCR'd books. This is where pre-1850 Southern parentage actually breaks — a will or partition suit naming children — at a cold-query hit rate around 1 in 20, but the hits are decisive. Census, newspapers, and Find A Grave do not name the parents of an 1800-1820 rural birth.
-4. **Ancestry indexed records** — the county probate, deed, and marriage collections FS Full-Text lacks. This channel is distinct from FS Full-Text and is the one most often skipped: an FS-only session declares a wall "exhausted" that an Ancestry probate search would break. Run it before concluding, and run it before any subscription lapses, because it is the perishable one.
-5. **ThruLines** — if a DNA test is linked, for a triangulated lead (a lead, not proof).
-6. **Onsite** — courthouse, state archive, parish register; the `upgrade_path` names exactly which repository and record set.
+4. **Browsable catalogue images** — court order, deed, will and tax books for the county that can be paged through but are not searched by the index or by Full-Text. Check the catalogue for them before writing that nothing is online. Tax lists and chancery suits are record types to look for here and under Full-Text.
+5. **Ancestry indexed records** — the county probate, deed, and marriage collections FS Full-Text lacks. This channel is distinct from FS Full-Text and is easy to skip, so run it whenever a subscription is active, and before it lapses, because it is the perishable one. With no subscription active, record it as "not available" with the date; it then counts toward a library or center visit and not toward a negative.
+6. **ThruLines** — if a DNA test is linked, for a triangulated lead (a lead, not proof).
+7. **Onsite** — courthouse, state archive, parish register; the `upgrade_path` names exactly which repository and record set, and where known the film or image-set number, volume, page and the question it answers.
 
-A wall is "exhausted online" only when channels 1 through 4 each carry a documented negative. A wall declared after FS-only work, with no Ancestry-records negative on file, is an incomplete search wearing a brick-wall label.
+A wall is "exhausted on free online sources" only when channels 1 through 4 each carry a documented negative. A wall declared with no Full-Text or catalogue-image pass on file is an incomplete search wearing a brick-wall label.
 
 ---
 

@@ -1134,3 +1134,27 @@ remainder after that pass runs.
 **Needs confirmation in**: genealogy, genealogy-dry-cross, genealogy-kindred (all three already
 dispositioned in the 2026-07-11 session; confirm as a durable pattern on the next scheduled
 held-pile pass, then promote to LESSONS.md as [CONFIRMED x3])
+
+---
+
+## A falsifier that is written down but not run is not a check
+
+**Source**: genealogy (2026-12-23 review of line-end research passes)
+
+Entries often said what would overturn a new parent link, and in a small sample some of those
+named a same-name rival without recording any search for that person. Run the
+[same-name check](../methodology/03-research-workflow.md#same-name-check) and write what it
+returned. The sample was small, so confirm on the next batch.
+
+**Needs confirmation in**: genealogy-dry-cross, genealogy-kindred
+
+---
+
+## Compiled works with a shared origin are one source
+
+**Source**: genealogy (2026-12-23 method review)
+
+Derivatives and compiled works that trace to the same original record or compiler count once, and
+where neither of two compiled works cites a record they are treated as one.
+
+**Needs confirmation in**: genealogy-dry-cross, genealogy-kindred
