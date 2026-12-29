@@ -213,9 +213,27 @@ Document this analysis in the journal. "Birth certificate names X as mother; 188
 
 ---
 
+## 15. Line-End Drift: Climbing Past Unproven Links
+
+**What happened:** Over many research passes in three trees, AI agents were pointed at the line ends (the furthest ancestor on each line) and worked them hard: every line end got a stop reason, a venue and a to-do list. The links nearer the root were not revisited. When the owner asked a plain question about a great-great-grandmother's parents, free records turned up that no pass had read, and an audit from the root outward found that many near-generation links had never been tested against a record stating the relationship. Some "VERIFIED" grades rested only on census households; others rested on a child's record filed under the parent.
+
+**Consequence:** Effort went to the ancestors whose records are thinnest, while cheap, decisive records for the nearest generations (state death certificates, wills, estate files, Social Security applications) sat unread. Every line end above an unproven link inherits that link's doubt, so the line-end work was resting on an unchecked foundation. Writing a reason for each stop felt like progress and was counted as research.
+
+**Pattern signatures:**
+- The project tracks line ends, stop reasons and brick walls in detail, but has no per-generation view of link grades.
+- Grades in generations 2 to 5 were set early and never changed, while far generations churn.
+- Stop records say "nothing left online" after only index searches.
+- "VERIFIED" links whose sources are all census, compiled books or online trees.
+
+**Fix / discipline:** Run research known to unknown (see `03-research-workflow.md` §Known to Unknown). Audit links from the root outward by generation before any line-end pass; work a record checklist in the originals for each link; count a step done only when the record was read and cited; regrade by the Genealogical Proof Standard; send every grade change to an independent reviewer; and agree a far limit with the person.
+
+**Why this differs from #10 and #14:** #10 researches people who were already resolved; #14 trusts a broken completeness signal. #15 is a priority inversion: the work was real and correctly recorded, but aimed at the wrong end of the tree, and the "reason recorded" signal was mistaken for "research done".
+
+---
+
 ## Pattern Recognition Across These Failures
 
-Looking across the fourteen entries, most failures share one of three root causes:
+Looking across the fifteen entries, most failures share one of three root causes:
 
 **Missing a guard condition.** Deduplication by ARK but not title. Visited set omitted from BFS. Validator checking confidence but not source count. Each guard was added after the failure, not before. The lesson is to ask "what case does this not handle?" at design time.
 
