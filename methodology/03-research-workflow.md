@@ -80,6 +80,27 @@ This check is worth running even when you are confident it will turn up nothing.
 
 ---
 
+## Known to Unknown: Prove Each Generation Before Climbing
+
+*Added 2026-12-28, after an audit in all three sister projects.*
+
+Work outward from the living or recently dead root, one generation at a time. Prove a parent link, or justify its grade in the journal from records that were read, before any research climbs past it. Do not search for the parents of a person whose own link to their child is POSSIBLE, UNVERIFIED, or rests on records nobody has read; work that link first.
+
+AI research loops drift the other way. A "line end" (the furthest ancestor on a line) is visible, countable and satisfying to close, so agents keep returning to it, and each pass moves further from the root. The links in the middle, which every line end depends on, quietly keep the grade they were given years earlier. In the 2026-12-28 audit, roughly half of the links in generations 2 to 5 had never been tested against a record that states the relationship, and several "VERIFIED" grades rested only on census households or on another person's record filed under the wrong name. A free death certificate or will settled most of them in minutes.
+
+**How to run it:**
+
+1. **Audit from the root outward.** List every parent link by generation, nearest first; within a generation, weakest first. Line-end work is done only above a chain of links that has been audited. It is never the starting point of a pass.
+2. **Work a record checklist for each link, in the originals.** For the child and each parent: birth, marriage and death records; every census year the child lived in the parents' household; probate (will, administration, distribution, guardianship); land (deeds of gift, heirs' deeds, partitions); church registers; obituaries; military, pension and Social Security application files where they apply. Each item ends in one of three states: **read** (with its citation), **not kept for that place and year** (say what shows that), or **not free online** (name the venue: center, library, by mail, paid). Nothing else closes an item.
+3. **An empty search is not a negative.** An index or full-text search with no hit proves nothing until the unindexed pages have been read page by page: the browse-only image group, the enumeration district, the will or deed book for those years. Write down what was browsed. A step is never dropped because it is slow or unindexed. A search that errored is not a search.
+4. **Done means the record was read.** A step counts only when the record itself was read and its citation (film or DGS number, image number, record id) is in the person's journal the same day. Say whether the image, an abstract or transcript, or only an index row was read. A written reason, a plan or "low odds" is not research, and a stop record may say nothing is left only when every checklist item is in one of the three states above.
+5. **Regrade, then review.** Each link gets the grade its records support (see `02-evidence-standards.md` §Confidence Rules). Every raise, drop and identity call goes to an independent reviewer who tries to refute it before it is applied (see `05-human-judgment-gates.md`). Cut a link only on contradicting evidence; lack of proof leaves it in place at POSSIBLE.
+6. **Let the person set the far limit.** Proof thins out with distance. Agree a generation at which the audit stops, and a narrower rule for the generations beyond the near ones (for example, only links with a named free record route), rather than auditing every link at every depth.
+
+**How to check for drift:** count, by generation, the links whose grade rests on census, printed or online-tree sources only, and the links with no free step named. If generations 2 to 5 have more of either than the line ends do, the project has been climbing past unproven links.
+
+---
+
 ## Writing Journal Entries in Real Time
 
 Write journal entries **during** research, not after.
