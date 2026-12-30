@@ -39,7 +39,7 @@ documentation, not a harness, and the backfill/promotion scripts live under
 
 Lessons promote `PROVISIONAL → LESSONS` once confirmed across two or more sister projects
 (`[CONFIRMED ×2/3]` tags); disputed rules land in `CONTESTED`. Run
-`python3 starter-kit/scripts/promote-lessons.py --check` after a session. Nothing is
+`python3 starter-kit/scripts/promote-lessons.py --check` after a session. **Do NOT run `promote-lessons.py --stage`** — the 2026-06-10 sweep is complete and `--stage` re-injects duplicates. Pre-2026-06-09 hub SHAs were rewritten on 2026-06-09 (`git-filter-repo`) and must not be cited. Nothing is
 deleted — supersede in place. Git is the audit trail.
 
 ## Operating notes for agents
